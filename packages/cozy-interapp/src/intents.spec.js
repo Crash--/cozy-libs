@@ -729,7 +729,8 @@ describe('Interapp', () => {
         )
         expect(element.style.width).toBe('200px')
         expect(element.style.height).toBe('100px')
-        expect(element.style.transition).toBe('1s ease height')
+        expect(element.style.transitionProperty).toBe('height')
+        expect(element.style.transitionDuration).toBe('1s')
       })
 
       it('takes the sizes of a resize message only, as pixels', () => {
