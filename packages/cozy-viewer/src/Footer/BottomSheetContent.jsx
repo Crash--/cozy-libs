@@ -6,10 +6,10 @@ import getPanelBlocks, { getPanelBlocksSpecs } from '../Panel/getPanelBlocks'
 import { useViewer } from '../providers/ViewerProvider'
 
 const BottomSheetContent = () => {
-  const { file, isPublic, isReadOnly } = useViewer()
+  const { file, isPublic, isReadOnly, componentsProps } = useViewer()
 
   const panelBlocks = getPanelBlocks({
-    panelBlocksSpecs: getPanelBlocksSpecs(isPublic),
+    panelBlocksSpecs: getPanelBlocksSpecs(isPublic, componentsProps?.panel),
     file
   })
 
