@@ -6,9 +6,13 @@ import { ShareButton } from 'cozy-sharing'
 import IconButton from 'cozy-ui/transpiled/react/IconButton'
 
 import { useShareModal } from '../providers/ShareModalProvider'
+import { useViewer } from '../providers/ViewerProvider'
 
 const SharingButton = ({ className, file, variant }) => {
   const { setShowShareModal } = useShareModal()
+  const { componentsProps } = useViewer()
+
+  if (componentsProps?.panel?.sharing?.disabled) return null
 
   if (variant === 'iconButton')
     return (
