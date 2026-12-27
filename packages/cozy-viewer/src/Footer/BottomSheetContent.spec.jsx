@@ -36,9 +36,9 @@ jest.mock('../Panel/Qualification', () => () => null)
 jest.mock('../Panel/Summary', () => () => null)
 jest.mock('../Panel/Informations', () => () => <div>InformationsBlock</div>)
 
-const setup = componentsProps =>
+const setup = (componentsProps, file = { _id: 'file-id' }) =>
   render(
-    <ViewerProvider file={{ _id: 'file-id' }} componentsProps={componentsProps}>
+    <ViewerProvider file={file} componentsProps={componentsProps}>
       <BottomSheetContent />
     </ViewerProvider>
   )
@@ -65,5 +65,13 @@ describe('BottomSheetContent', () => {
     expect(
       screen.queryByRole('button', { name: 'Viewer.panel.manage_access' })
     ).not.toBeInTheDocument()
+  })
+
+  it('shows the antivirus status of a scanned file', () => {
+    setup(undefined, { _id: 'file-id', antivirus_scan: { status: 'clean' } })
+
+    expect(
+      screen.getByText('Viewer.panel.antivirus.scanned')
+    ).toBeInTheDocument()
   })
 })
