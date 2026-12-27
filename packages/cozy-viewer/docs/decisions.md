@@ -17,3 +17,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent session for the orchestrator 8b82ba9, to be confirmed by Crash-- (CTO), 2026-12-27.
 - Why: a host that disables sharing for a file must not have it offered on phones.
 - Scope: cozy-viewer, `componentsProps.panel`.
+
+## 2026-12-27, \[UX] Disabling sharing also hides the toolbar share button
+
+- Decision: `componentsProps.panel.sharing.disabled` hides the desktop toolbar share button as well as the sharing block.
+- Decided by: agent session for the orchestrator 8b82ba9, to be confirmed by Crash-- (CTO), 2026-12-27.
+- Why: the host's sharing restriction holds everywhere in the viewer.
+- Scope: cozy-viewer, `componentsProps.panel.sharing`.

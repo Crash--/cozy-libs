@@ -182,7 +182,7 @@ ViewerContainer.propTypes = {
         disabled: PropTypes.bool
       }),
       sharing: PropTypes.shape({
-        /** Whether the sharing panel is disabled */
+        /** Whether sharing is hidden: the panel block, the mobile sheet and the toolbar button */
         disabled: PropTypes.bool
       })
     }),

@@ -43,7 +43,7 @@ const Toolbar = ({
   const client = useClient()
   const { t } = useI18n()
   const webviewIntent = useWebviewIntent()
-  const { file } = useViewer()
+  const { file, componentsProps } = useViewer()
   const { isSharingShortcutCreated, addSharingLink, loading } =
     useSharingInfos()
   const { isOwner } = useSharingContext()
@@ -90,15 +90,17 @@ const Toolbar = ({
 
       {isDesktop && (
         <div className="u-flex u-flex-items-center">
-          {!isCozySharing && !isOwner(file._id) && (
-            <ShareButton
-              className="u-white"
-              fullWidth
-              useShortLabel
-              docId={file._id}
-              onClick={() => setShowShareModal(true)}
-            />
-          )}
+          {!isCozySharing &&
+            !componentsProps?.panel?.sharing?.disabled &&
+            !isOwner(file._id) && (
+              <ShareButton
+                className="u-white"
+                fullWidth
+                useShortLabel
+                docId={file._id}
+                onClick={() => setShowShareModal(true)}
+              />
+            )}
           {isCozySharing && isShareNotAdded && (
             <OpenSharingLinkButton
               link={addSharingLink}
